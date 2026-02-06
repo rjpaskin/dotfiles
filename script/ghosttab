@@ -1,0 +1,65 @@
+#!/usr/bin/env ruby
+require "pathname"
+require "shellwords"
+
+class Ghosttab
+  DRY_RUN = (ENV['DRY_RUN'].to_s.empty? ? "" : " echo ").freeze
+
+  PRELUDE = [
+    %[Application("Ghostty").activate()],
+    %[var systemEvents = Application("System Events")],
+  ].freeze
+
+  def self.root
+    @root ||= Pathname(ENV["GHOSTTAB_ROOT"] || "~/src")
+  end
+
+  def initialize(dir = nil)
+    @path = Pathname(dir ? root.join(dir) : Dir.pwd).expand_path
+  end
+
+  def cmds
+    @cmds ||= @path.join("iterm_cmds").read.split("\n").map do |row|
+      row.split(/:\s*/, 2).last
+    end
+  rescue Errno::ENOENT
+    raise "iterm_cmds not found: #{path}"
+  end
+
+  def to_script
+    @script ||= [
+      *PRELUDE,
+      *new_tab(cmd: "nvim", window: true),
+      *new_tab(cmd: ""),
+      *cmds.flat_map {|cmd| new_tab(cmd: cmd) }
+    ]
+  end
+
+  def run!
+    system(
+      "osascript", "-l", "JavaScript",
+      *to_script.flat_map {|line| ["-e", line] }
+    )
+  end
+
+  private
+
+  def run_cmd(cmd)
+    %[systemEvents.keystroke("#{DRY_RUN}#{cmd}\\n")]
+  end
+
+  def new_tab(cmd:, window: false)
+    [
+      %[systemEvents.keystroke("#{window ? "n" : "t"}", { using: "command down" })],
+      "delay(0.2)",
+      run_cmd("cd #{@path}"),
+      *(run_cmd(cmd) unless cmd.to_s.empty?)
+    ]
+  end
+
+  def escape_path(path)
+    Shellwords.escape(path.to_s).sub(/^#{ENV["HOME"]}/, "~")
+  end
+end
+
+Ghosttab.new(ARGV.first) if $PROGRAM_NAME == __FILE__
