@@ -54,6 +54,8 @@ in {
         viAlias = true;
         vimAlias = true;
 
+        extraPackages = [ pkgs.ripgrep ]; # for telescope.nvim
+
         extraConfig = ''
           " -------------------------------------------------
           "  Colour scheme
@@ -120,20 +122,54 @@ in {
             };
             type = "lua";
             config = ''
+              local builtin = require"telescope.builtin"
+              local actions = require"telescope.actions"
+
               require"telescope".setup({
+                defaults = {
+                  mappings = {
+                    i = {
+                      ["<S-Up>"] = "cycle_history_prev",
+                      ["<S-Down>"] = "cycle_history_next",
+
+                      ["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist
+                    },
+                    n = {
+                      ["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist
+                    }
+                  },
+                  cache_picker = {
+                    num_pickers = 20,
+                    ignore_empty_prompt = true
+                  }
+                },
                 pickers = {
                   find_files = {
                     find_command = { "ag", "--hidden", "--path-to-ignore", vim.fs.normalize"~/.config/silver_searcher/ignore", "-l" }
-                  }
+                  },
+                  buffers = {
+                    mappings = {
+                      -- Meta key doesn't work out-of-the-box with Ghostty/macOS - remap to something that does
+                      i = { ["<C-c>"] = "delete_buffer" },
+                      n = { ["<C-c>"] = "delete_buffer" }
+                    }
+                  },
                 }
               })
 
-              local builtin = require"telescope.builtin"
-
               function telescope_mapping(key_suffix, arg, options)
                 if type(arg) == "string" then
-                  fn = function() return builtin.find_files{ cwd = arg } end
-                  options = { desc = "Telescope in " .. arg }
+                  if vim.startswith(arg, "/") then
+                    fn = function()
+                      return builtin.find_files{
+                        find_command = { "fd", "--type", "f", "--color", "never", "--full-path", arg }
+                      }
+                    end
+                    options = { desc = "Telescope find_files matching " .. arg }
+                  else
+                    fn = function() return builtin.find_files{ cwd = arg } end
+                    options = { desc = "Telescope in " .. arg }
+                  end
                 else
                   fn = arg
                 end
@@ -146,13 +182,17 @@ in {
                 b = builtin.buffers,
                 r = builtin.registers,
                 o = builtin.current_buffer_tags,
-                m = "app/models",
-                c = "app/controllers",
-                v = "app/views",
-                h = "app/helpers",
-                w = "app/workers",
+                g = builtin.live_grep,
+                q = builtin.quickfix,
+                [","] = builtin.pickers,
+                m = "/app/models/",
+                c = "/app/controllers/",
+                v = "/app/views/",
+                h = "/app/helpers/",
+                w = "/app/(workers|jobs)/",
+                j = "/app/(javascript|assets/javascripts)/",
                 s = "spec",
-                f = "spec/support/factories"
+                f = "/spec(/support)?/factories"
               } do telescope_mapping(key_suffix, arg) end
 
               telescope_mapping("p", function()

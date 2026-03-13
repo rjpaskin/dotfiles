@@ -31,6 +31,7 @@ in {
           fzf
           jq-with-all-outputs
           shellcheck
+          fd
         ];
       }
 
