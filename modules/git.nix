@@ -17,9 +17,13 @@ let
       status = "auto";
       branch = "auto";
     };
+    push = {
+      autoSetupRemote = true;
+    };
     rebase = {
       autoStash = true; # stash changes before rebase
       autoSquash = true; # always use `--autosquash`
+      updateRefs = true; # always use `--update-refs`
     };
     rerere = {
       enabled = true; # record resolutions of merge conflicts
