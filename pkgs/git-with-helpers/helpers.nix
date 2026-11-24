@@ -54,7 +54,7 @@ in {
       owner = "muhqu";
       repo = "dotfiles";
       rev = "97f20c81860bc84de412dbdf9b3d8b37b89bc770";
-      sha256 = "1hr0p66bz4wmsv7qsrqwx85rs00wqzbxc8n2bd7h2wxylwhrn7p0";
+      hash = "sha256-4B6bIae+cwFPW8Ii1tfHHACdC+ocZ43P1pWTv4y5IMM=";
     };
     postFixup = ''
       # Fix deprecated flag
@@ -73,7 +73,7 @@ in {
       owner = "ilanKeshet";
       repo = "bf4251b21919d341cf4431f89e77a8a5";
       rev = "d90bf2bcb75fe6c521105545b95234471f7f9e8d";
-      sha256 = "07mxi2fdix5qp4884fzc607998v2lnc8i0czcm1zxcjgix93ldm6";
+      hash = "sha256-pjY6Uo9Psv5DZZ+BiJilYqOUDjDsO4IQubj02JyIvR4=";
     };
   };
 
