@@ -6,8 +6,8 @@
     src = fetchFromGitHub {
       owner = "tpope";
       repo = "vim-bundler";
-      rev = "c261509e78fc8dc55ad1fcf3cd7cdde49f35435c";
-      hash = "sha256-z8ZQhCITVxW+RShX5drAQm4aKFWT5K3yw72nBcwVGa4=";
+      rev = "64a448589e5e238cce0030d08984368ddc3851ac";
+      hash = "sha256-CcTePA1SCBmvaGbeMJFP+chIePZK7Bh613izylyKBPc=";
     };
   };
 
@@ -16,8 +16,8 @@
     src = fetchFromGitHub {
       owner = "pbrisbin";
       repo = "vim-mkdir";
-      rev = "af9c990cfe8962a4ea981023b329927891664a34";
-      hash = "sha256-GttPI6PgIc1jcuOt6aGx6nbk4drVaOqgYygB9IFILEM=";
+      rev = "039f735268ed0d616e3f3dc5a1db12c929d6c7ab";
+      hash = "sha256-4hz9Ej2951FgeXb5bz/NmkMnD3a1IYtTu+a93gC2qAw=";
     };
   };
 

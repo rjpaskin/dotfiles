@@ -17,8 +17,8 @@ in {
     thoughtbot-dotfiles = pkgs.fetchFromGitHub {
       owner = "thoughtbot";
       repo = "dotfiles";
-      rev = "07bff4faab635a461a49b37705a5961f7dbcf123";
-      hash = "sha256-coht351cMoD3umPkvdFmsm3Dek1M/5+VkUjebsNjDyc=";
+      rev = "939a27005b2dd4ac1556e104fc91122f3aea0a6c";
+      hash = "sha256-JwlzHUPd0fDwqO0qNZkzDULeACXo8lzgjYnWwEf9tS8=";
     };
 
   in {
