@@ -111,6 +111,13 @@ in {
     }
 
     {
+      hm = { pkgs, ...} : {
+        home.packages = [ pkgs.git-absorb ];
+        programs.git.settings.absorb.autoStageIfNothingStaged = true;
+      };
+    }
+
+    {
       hm.programs.git = let
         id = "railsschema";
       in {
