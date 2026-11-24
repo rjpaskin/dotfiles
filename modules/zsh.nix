@@ -12,7 +12,7 @@ in {
     "/etc/profiles/per-user/${config.user}/bin/zsh"
   ];
 
-  hm = { config, lib, ... }: {
+  hm = { config, lib, pkgs, ... }: {
     programs.zsh = {
       enable = true;
       dotDir = "${config.xdg.configHome}/zsh";
@@ -63,6 +63,12 @@ in {
         path=(/etc/profiles/per-user/$USER/bin $path)
       '';
     };
+
+    programs.zsh.plugins = [{
+      name = "zsh-completion-sync";
+      src = pkgs.zsh-completion-sync;
+      file = "share/zsh-completion-sync/zsh-completion-sync.plugin.zsh";
+    }];
 
     programs.zsh.oh-my-zsh = {
       enable = true;
