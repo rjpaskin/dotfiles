@@ -78,11 +78,7 @@ in {
   config = lib.mkIf config.roles.git (lib.mkMerge [
     {
       hm = { config, pkgs, ... }: {
-        programs.git = let
-          domain = "gmail.com";
-          variant = "git";
-          username = "rjpaskin";
-        in {
+        programs.git = {
           inherit ignores;
           settings = lib.mkMerge [
             settings
