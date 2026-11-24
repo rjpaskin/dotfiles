@@ -15,7 +15,7 @@ class Ghosttab
   end
 
   def initialize(dir = nil)
-    @path = Pathname(dir ? root.join(dir) : Dir.pwd).expand_path
+    @path = Pathname(dir ? self.class.root.join(dir) : Dir.pwd).expand_path
   end
 
   def cmds
@@ -52,7 +52,7 @@ class Ghosttab
     [
       %[systemEvents.keystroke("#{window ? "n" : "t"}", { using: "command down" })],
       "delay(0.2)",
-      run_cmd("cd #{@path}"),
+      run_cmd("cd #{escape_path @path}"),
       *(run_cmd(cmd) unless cmd.to_s.empty?)
     ]
   end
@@ -62,4 +62,4 @@ class Ghosttab
   end
 end
 
-Ghosttab.new(ARGV.first) if $PROGRAM_NAME == __FILE__
+Ghosttab.new(ARGV.first).run! if $PROGRAM_NAME == __FILE__
