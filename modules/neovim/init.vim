@@ -225,13 +225,13 @@ let g:ale_linters = {
       \   'haml': ['haml_lint'],
       \   'javascript': ['eslint'],
       \   'jsx': ['eslint'],
-      \   'ruby': ['rubocop'],
+      \   'ruby': ['rubocop', 'standardrb'],
       \   'vim': ['vint'],
       \   'yaml': ['yamllint'],
       \ }
 
 let g:ale_fixers = {
-      \   'ruby': ['rubocop'],
+      \   'ruby': ['rubocop', 'standardrb'],
       \ }
 
 nnoremap <silent><C-n> :ALENext<cr>
