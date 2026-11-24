@@ -56,6 +56,11 @@ in {
 
         extraPackages = [ pkgs.ripgrep ]; # for telescope.nvim
 
+        # Need these for some plugins
+        # TODO: double-check this and remove said plugins?
+        withRuby = true;
+        withPython3 = true;
+
         extraConfig = ''
           " -------------------------------------------------
           "  Colour scheme
