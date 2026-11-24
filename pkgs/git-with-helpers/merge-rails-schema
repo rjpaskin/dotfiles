@@ -2,7 +2,7 @@
 
 # Translated from shell script at https://gist.github.com/strax/c0dcbfa2f9bb54f95787
 
-SCHEMA_DEFINITION = /ActiveRecord::Schema\.define.version:\s([0-9_]+).\sdo/
+SCHEMA_DEFINITION = /ActiveRecord::Schema(\[\d+\.\d+\])?\.define.version:\s([0-9_]+).\sdo/
 
 CONFLICT_REGEX = /
 ^<+\s.*\n
@@ -19,7 +19,9 @@ system "git", "merge-file", "--marker-size=#{marker_size}", current_file, ancest
 current_content = File.read(current_file)
 
 current_content.sub!(CONFLICT_REGEX) do
-  "ActiveRecord::Schema.define(version: #{[Integer($1), Integer($2)].max}) do"
+  version = [$2, $4].max_by {|str| Integer(str) }
+
+  "ActiveRecord::Schema#{$1}.define(version: #{version}) do"
 end
 
 File.open(current_file, "w") {|f| f.write(current_content) }

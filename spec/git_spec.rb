@@ -166,7 +166,7 @@ RSpec.describe "Git", role: "git" do
     end
 
     context 'functionality' do
-      def schema_content(timestamp:)
+      def schema_content(timestamp:, version:)
         <<~RUBY
           # This file is auto-generated from the current state of the database. Instead
           # of editing this file, please use the migrations feature of Active Record to
@@ -180,7 +180,7 @@ RSpec.describe "Git", role: "git" do
           #
           # It's strongly recommended that you check this file into your version control system.
 
-          ActiveRecord::Schema.define(version: #{timestamp}) do
+          ActiveRecord::Schema#{version}.define(version: #{timestamp}) do
 
             create_table "some_table" do
             end
@@ -196,21 +196,21 @@ RSpec.describe "Git", role: "git" do
         git(*args).check!
       end
 
-      def create_merge_conflict(digit_separator:)
+      def create_merge_conflict(digit_separator:, version: "")
         timestamp_base = %w[2023 01 02].join(digit_separator) + digit_separator
 
-        schema_file.write schema_content(timestamp: "#{timestamp_base}091011")
+        schema_file.write schema_content(timestamp: "#{timestamp_base}091011", version:)
         git!("add .")
         git!("commit -m 'init'")
 
         main_branch = git("symbolic-ref --short HEAD").stdout
 
         git!("checkout -b other")
-        schema_file.write schema_content(timestamp: "#{timestamp_base}091012")
+        schema_file.write schema_content(timestamp: "#{timestamp_base}091012", version:)
         git!("commit -a -m 'init'")
 
         git!("checkout #{main_branch}")
-        schema_file.write schema_content(timestamp: "#{timestamp_base}091019")
+        schema_file.write schema_content(timestamp: "#{timestamp_base}091019", version:)
         git!("commit -a -m 'change'")
       end
 
@@ -224,12 +224,21 @@ RSpec.describe "Git", role: "git" do
         create_merge_conflict(digit_separator: "")
 
         expect(git "merge other").to be_success
+        expect(schema_file).to include("20230102091019")
       end
 
       it "handles underscored timestamps in schema files" do
         create_merge_conflict(digit_separator: "_")
 
         expect(git "merge other").to be_success
+        expect(schema_file).to include("2023_01_02_091019")
+      end
+
+      it "handles versioned schema" do
+        create_merge_conflict(digit_separator: "_", version: "[8.0]")
+
+        expect(git "merge other").to be_success
+        expect(schema_file).to include("2023_01_02_091019").and include("[8.0]")
       end
     end
   end
