@@ -68,7 +68,7 @@ in {
       (let
         config = "silver_searcher/ignore";
       in {
-        home.packages = [ pkgs.silver-searcher ];
+        home.packages = [ pkgs.silver-searcher-ng ];
         xdg.configFile.${config}.text = ''
           .git/
           vendor/assets/
