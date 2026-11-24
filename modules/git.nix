@@ -23,7 +23,7 @@ let
     };
     rerere = {
       enabled = true; # record resolutions of merge conflicts
-      autoupdate = true; # state rerere-resolved conflicts automatically
+      autoupdate = true; # stage rerere-resolved conflicts automatically
     };
     user = {
       email = "${username}+${variant}@${domain}";
